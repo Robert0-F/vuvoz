@@ -24,7 +24,34 @@ if not DEBUG:
             'Set a unique DJANGO_SECRET_KEY in .env before running with DJANGO_DEBUG=False.'
         )
 
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+ALLOWED_HOSTS = [
+    h.strip() for h in os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if h.strip()
+]
+
+
+def _lan_dev_origins(ports=('5173', '8000')):
+    """Build http://IP:port origins for local network interfaces (DEBUG only)."""
+    import socket
+
+    hosts = {'localhost', '127.0.0.1'}
+    try:
+        hostname = socket.gethostname()
+        for info in socket.getaddrinfo(hostname, None, socket.AF_INET):
+            hosts.add(info[4][0])
+    except OSError:
+        pass
+    try:
+        probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        probe.connect(('8.8.8.8', 80))
+        hosts.add(probe.getsockname()[0])
+        probe.close()
+    except OSError:
+        pass
+    origins = []
+    for host in sorted(hosts):
+        for port in ports:
+            origins.append(f'http://{host}:{port}')
+    return origins
 
 
 INSTALLED_APPS = [
@@ -138,10 +165,14 @@ SIMPLE_JWT = {
 
 # CORS: allow Vue app (same origin in prod; dev may use different port)
 CORS_ALLOW_CREDENTIALS = True
-CORS_ALLOWED_ORIGINS = os.environ.get(
-    'CORS_ALLOWED_ORIGINS',
-    'http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000'
-).split(',')
+CORS_ALLOWED_ORIGINS = [
+    o.strip()
+    for o in os.environ.get(
+        'CORS_ALLOWED_ORIGINS',
+        'http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000',
+    ).split(',')
+    if o.strip()
+]
 CORS_ALLOW_METHODS = [
     'DELETE', 'GET', 'OPTIONS', 'PATCH', 'POST', 'PUT',
 ]
@@ -150,10 +181,30 @@ CORS_ALLOW_HEADERS = [
 ]
 
 # CSRF: trust same-origin and CORS origins
-CSRF_TRUSTED_ORIGINS = os.environ.get(
-    'CSRF_TRUSTED_ORIGINS',
-    'http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000'
-).split(',')
+CSRF_TRUSTED_ORIGINS = [
+    o.strip()
+    for o in os.environ.get(
+        'CSRF_TRUSTED_ORIGINS',
+        'http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000',
+    ).split(',')
+    if o.strip()
+]
+
+# Local LAN / Hamachi access in DEBUG: accept any Host and trust local interface origins
+if DEBUG:
+    if '*' not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append('*')
+    _lan_origins = _lan_dev_origins()
+    CORS_ALLOWED_ORIGINS = list(dict.fromkeys([*CORS_ALLOWED_ORIGINS, *_lan_origins]))
+    CSRF_TRUSTED_ORIGINS = list(dict.fromkeys([*CSRF_TRUSTED_ORIGINS, *_lan_origins]))
+    CORS_ALLOWED_ORIGIN_REGEXES = [
+        r'^http://localhost:\d+$',
+        r'^http://127\.0\.0\.1:\d+$',
+        r'^http://192\.168\.\d{1,3}\.\d{1,3}:\d+$',
+        r'^http://10\.\d{1,3}\.\d{1,3}\.\d{1,3}:\d+$',
+        r'^http://172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}:\d+$',
+        r'^http://25\.\d{1,3}\.\d{1,3}\.\d{1,3}:\d+$',  # Hamachi
+    ]
 
 # Email: SMTP in production, console backend for local development
 EMAIL_BACKEND = os.environ.get(
