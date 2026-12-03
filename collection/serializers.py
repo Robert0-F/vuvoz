@@ -449,6 +449,7 @@ class CollectionRequestCreateSerializer(serializers.Serializer):
         min_length=1,
     )
     desired_date = serializers.DateField(required=False, allow_null=True)
+    pickup_address = serializers.CharField(required=False, allow_blank=True)
     comment = serializers.CharField(required=False, allow_blank=True)
 
     def validate_desired_date(self, value):
@@ -460,6 +461,12 @@ class CollectionRequestCreateSerializer(serializers.Serializer):
             raise serializers.ValidationError(
                 'Желаемая дата не может быть раньше сегодняшнего дня.'
             )
+        return value
+
+    def validate_pickup_address(self, value):
+        value = (value or '').strip()
+        if not value:
+            raise serializers.ValidationError('Укажите адрес вывоза.')
         return value
 
     def validate_material_lines(self, value):
@@ -519,6 +526,7 @@ class CollectionRequestSerializer(serializers.ModelSerializer):
             'estimated_value',
             'actual_value',
             'desired_date',
+            'pickup_address',
             'estimated_collection_date',
             'actual_collection_date',
             'comment',

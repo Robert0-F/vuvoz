@@ -185,6 +185,10 @@ class CollectionRequest(models.Model):
         blank=True,
     )
     desired_date = models.DateField(null=True, blank=True)
+    pickup_address = models.TextField(
+        blank=True,
+        help_text='Адрес вывоза по этой заявке (может отличаться от адреса организации)',
+    )
     estimated_collection_date = models.DateField(null=True, blank=True)
     actual_collection_date = models.DateField(null=True, blank=True)
     comment = models.TextField(blank=True)

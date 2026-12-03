@@ -162,6 +162,7 @@
           <!-- New request form -->
           <InstitutionRequestForm
             :material-lines="materialLines"
+            :pickup-address="form.pickup_address"
             :desired-date="form.desired_date"
             :comment="form.comment"
             :weight-limits="weightLimits"
@@ -172,6 +173,7 @@
             @submit="submitRequest"
             @add-line="addMaterialLine"
             @remove-line="removeMaterialLine"
+            @update:pickup-address="form.pickup_address = $event"
             @update:desired-date="form.desired_date = $event"
             @update:comment="form.comment = $event"
           />
@@ -420,8 +422,12 @@ const materialTypeItems = computed(() => {
     { title: 'Стекло (бутылки)', value: 'glass' },
   ]
 })
-const form = reactive({ desired_date: '', comment: '' })
-const errors = reactive<{ material_lines?: string }>({})
+const form = reactive({
+  pickup_address: '',
+  desired_date: '',
+  comment: '',
+})
+const errors = reactive<{ material_lines?: string; pickup_address?: string }>({})
 
 const requests = computed(() => dashboardStore.requests)
 const pointsBalance = computed(() => {
@@ -487,8 +493,13 @@ async function loadCurrentPrices() {
   }
 }
 
+function resetPickupAddress() {
+  form.pickup_address = userStore.institutionProfile?.address ?? ''
+}
+
 async function submitRequest() {
   errors.material_lines = ''
+  errors.pickup_address = ''
   const lines = materialLines.value
     .map((l) => ({ material_type: l.material_type, amount_kg: parseFloat(l.amount_kg) }))
     .filter((l) => !isNaN(l.amount_kg) && l.amount_kg >= 1)
@@ -507,22 +518,38 @@ async function submitRequest() {
     errors.material_lines = `Суммарный вес не более ${maxKg} кг.`
     return
   }
+  const pickupAddress = form.pickup_address.trim()
+  if (!pickupAddress) {
+    errors.pickup_address = 'Укажите адрес вывоза.'
+    return
+  }
   submitting.value = true
   try {
     await api.post('/collection-requests/', {
       material_lines: lines.map((l) => ({ material_type: l.material_type, amount_kg: String(l.amount_kg) })),
+      pickup_address: pickupAddress,
       desired_date: form.desired_date || null,
       comment: form.comment || '',
     })
     materialLines.value = [{ material_type: 'paper', amount_kg: '' }]
     form.desired_date = ''
     form.comment = ''
+    resetPickupAddress()
     await dashboardStore.fetchRequests()
   } catch (err: unknown) {
     const ax = err as { response?: { data?: Record<string, string | string[]> } }
     const data = ax.response?.data
+    if (data?.pickup_address) {
+      errors.pickup_address = Array.isArray(data.pickup_address)
+        ? data.pickup_address.join(' ')
+        : String(data.pickup_address)
+    }
     const msg = data?.material_lines ?? data?.non_field_errors
-    errors.material_lines = msg ? (Array.isArray(msg) ? msg.join(' ') : String(msg)) : 'Не удалось отправить запрос.'
+    if (msg) {
+      errors.material_lines = Array.isArray(msg) ? msg.join(' ') : String(msg)
+    } else if (!errors.pickup_address) {
+      errors.material_lines = 'Не удалось отправить запрос.'
+    }
   } finally {
     submitting.value = false
   }
@@ -736,7 +763,16 @@ async function loadProducts() {
   }
 }
 
+watch(
+  () => userStore.institutionProfile?.address,
+  () => {
+    if (!form.pickup_address.trim()) resetPickupAddress()
+  },
+  { immediate: true },
+)
+
 onMounted(() => {
+  resetPickupAddress()
   loadWeightLimits()
   loadCurrentPrices()
   dashboardStore.fetchRequests()

@@ -215,6 +215,7 @@ def _create_completed_request(inst, company, material_objs, line_specs, created_
         receiving_company=company,
         status=CollectionRequest.Status.COMPLETED,
         comment=comment,
+        pickup_address=inst.address or '',
         desired_date=created_at.date() + timedelta(days=3),
         estimated_collection_date=collection_date,
         actual_collection_date=collection_date,
@@ -243,6 +244,7 @@ def _create_active_request(inst, company, material_objs, status, line_specs, cre
         receiving_company=company,
         status=status,
         comment=comment,
+        pickup_address=inst.address or '',
         desired_date=timezone.now().date() + timedelta(days=7),
     )
     req.save()

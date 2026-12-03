@@ -29,6 +29,10 @@
             <span>{{ request.estimated_value != null ? `${request.estimated_value} руб.` : '—' }}</span>
           </div>
           <div class="request-detail__row">
+            <span class="request-detail__label">Адрес вывоза</span>
+            <span>{{ request.pickup_address || '—' }}</span>
+          </div>
+          <div class="request-detail__row">
             <span class="request-detail__label">Желаемая дата</span>
             <span>{{ request.desired_date ? formatDate(request.desired_date) : '—' }}</span>
           </div>

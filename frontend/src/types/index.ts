@@ -160,6 +160,7 @@ export interface CollectionRequest {
   estimated_value?: string
   actual_value?: string | null
   desired_date: string | null
+  pickup_address?: string
   estimated_collection_date?: string | null
   actual_collection_date?: string | null
   comment: string
@@ -210,6 +211,7 @@ export interface CreateRequestPayload {
   paper_weight_kg?: string | number
   urgency?: Urgency
   desired_date?: string | null
+  pickup_address?: string
   comment?: string
 }
 

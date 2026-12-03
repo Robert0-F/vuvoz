@@ -508,10 +508,14 @@ class CollectionRequestViewSet(AuditLogMixin, viewsets.ModelViewSet):
         validated = serializer.validated_data
         material_lines = validated['material_lines']
         total_kg = sum(line['amount_kg'] for line in material_lines)
+        pickup_address = (validated.get('pickup_address') or '').strip()
+        if not pickup_address:
+            pickup_address = (institution.address or '').strip()
         req = CollectionRequest.objects.create(
             institution=institution,
             paper_weight_kg=total_kg,
             desired_date=validated.get('desired_date'),
+            pickup_address=pickup_address,
             comment=validated.get('comment') or '',
         )
         for line in material_lines:

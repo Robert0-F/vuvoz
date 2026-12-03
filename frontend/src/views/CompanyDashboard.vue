@@ -269,6 +269,9 @@
         <v-card-text>
           <template v-if="statusUpdate !== 'completed'">
             <v-select v-model="statusUpdate" :items="statusItems" label="Статус" variant="outlined" class="mb-3" />
+            <p v-if="selectedRequest.pickup_address" class="text-body-2 mb-2">
+              Адрес вывоза: <strong>{{ selectedRequest.pickup_address }}</strong>
+            </p>
             <p v-if="selectedRequest.desired_date" class="text-body-2 mb-3">
               Желаемая дата учреждения: <strong>{{ formatRequestDate(selectedRequest.desired_date) }}</strong>
             </p>

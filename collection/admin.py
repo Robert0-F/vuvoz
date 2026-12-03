@@ -95,6 +95,7 @@ class CollectionRequestAdmin(admin.ModelAdmin):
         'actual_amount',
         'actual_value',
         'desired_date',
+        'pickup_address',
         'estimated_collection_date',
         'actual_collection_date',
         'created_at',

@@ -1284,6 +1284,7 @@
                   <p><strong>Вес (кг):</strong> {{ requestCard.estimated_amount ?? requestCard.paper_weight_kg ?? '—' }}</p>
                   <p><strong>Ориент. стоимость:</strong> {{ requestCard.estimated_value != null ? `${requestCard.estimated_value} руб.` : '—' }}</p>
                   <p><strong>Факт. стоимость:</strong> {{ requestCard.actual_value != null ? `${requestCard.actual_value} руб.` : '—' }}</p>
+                  <p><strong>Адрес вывоза:</strong> {{ requestCard.pickup_address || '—' }}</p>
                   <p><strong>Желаемая дата:</strong> {{ requestCard.desired_date || '—' }}</p>
                   <p><strong>Комментарий:</strong> {{ requestCard.comment || '—' }}</p>
                   <p><strong>Дата создания:</strong> {{ requestCard.created_at }}</p>

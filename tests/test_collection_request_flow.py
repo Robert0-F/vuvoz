@@ -24,6 +24,7 @@ def collection_request(institution_user, weight_limits):
         {
             'material_lines': [{'material_type': 'paper', 'amount_kg': '150'}],
             'desired_date': desired,
+            'pickup_address': 'г. Москва, тестовый адрес вывоза',
             'comment': 'Test request',
         },
         format='json',

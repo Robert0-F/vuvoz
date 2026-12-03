@@ -217,6 +217,10 @@
               <span>{{ quickViewItem.actual_value ?? '—' }} руб.</span>
             </div>
             <div class="inst-quick-view__row">
+              <span class="inst-quick-view__label">Адрес вывоза</span>
+              <span>{{ quickViewItem.pickup_address || '—' }}</span>
+            </div>
+            <div class="inst-quick-view__row">
               <span class="inst-quick-view__label">Желаемая дата</span>
               <span>{{ quickViewItem.desired_date ? formatDate(quickViewItem.desired_date) : '—' }}</span>
             </div>

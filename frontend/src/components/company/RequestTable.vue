@@ -63,6 +63,11 @@
         <template #item.created_at="{ item }">
           {{ formatDate(item.created_at) }}
         </template>
+        <template #item.pickup_address="{ item }">
+          <span class="text-truncate d-inline-block" style="max-width: 180px" :title="item.pickup_address || ''">
+            {{ item.pickup_address || '—' }}
+          </span>
+        </template>
         <template #item.desired_date="{ item }">
           {{ item.desired_date ? formatDate(item.desired_date) : '—' }}
         </template>
@@ -130,6 +135,7 @@ const headers = [
   { title: 'Факт. вес', key: 'actual_amount', width: '100' },
   { title: 'Статус', key: 'status', width: '120' },
   { title: 'Создана', key: 'created_at', width: '110' },
+  { title: 'Адрес вывоза', key: 'pickup_address', width: '180' },
   { title: 'Желаемая дата', key: 'desired_date', width: '120' },
   { title: 'Действия', key: 'actions', sortable: false, width: '180' },
 ]

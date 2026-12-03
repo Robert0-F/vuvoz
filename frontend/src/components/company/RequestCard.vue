@@ -24,6 +24,10 @@
         <v-icon icon="mdi-recycle" size="18" class="request-card__icon" />
         <span class="request-card__material">{{ materialDisplay }}</span>
       </div>
+      <div v-if="request.pickup_address" class="request-card__row">
+        <v-icon icon="mdi-map-marker-outline" size="18" class="request-card__icon" />
+        <span class="request-card__address">{{ request.pickup_address }}</span>
+      </div>
       <div class="request-card__row request-card__row--meta">
         <span class="request-card__weight">{{ estimatedWeight }} кг</span>
         <span v-if="request.desired_date" class="request-card__date">
@@ -249,6 +253,14 @@ function formatDate(s: string) {
   color: rgb(var(--v-theme-primary));
   opacity: 0.9;
   flex-shrink: 0;
+}
+
+.request-card__address {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: var(--vuvoz-text-secondary, #64748b);
 }
 
 .request-card__material {

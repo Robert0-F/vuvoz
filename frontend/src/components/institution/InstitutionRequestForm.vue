@@ -51,9 +51,19 @@
       <div class="inst-request-form__step">
         <div class="inst-request-form__step-label">
           <span class="inst-request-form__step-num">2</span>
-          Желаемая дата и комментарий
+          Адрес вывоза, дата и комментарий
         </div>
         <div class="inst-request-form__row inst-request-form__row--wide">
+          <textarea
+            :value="pickupAddress"
+            class="inst-request-form__textarea"
+            placeholder="Адрес вывоза *"
+            rows="2"
+            required
+            @input="$emit('update:pickupAddress', ($event.target as HTMLTextAreaElement).value)"
+          />
+          <div v-if="errors.pickup_address" class="inst-request-form__error">{{ errors.pickup_address }}</div>
+          <p class="inst-request-form__hint">Можно указать другой адрес, если вывоз не с основного адреса организации.</p>
           <input
             :value="desiredDate"
             type="date"
@@ -89,11 +99,12 @@ import { computed } from 'vue'
 
 defineProps<{
   materialLines: { material_type: string; amount_kg: string }[]
+  pickupAddress: string
   desiredDate: string
   comment: string
   weightLimits: { min_kg: string; max_kg: string } | null
   materialTypeItems: { title: string; value: string }[]
-  errors: { material_lines?: string }
+  errors: { material_lines?: string; pickup_address?: string }
   estimatedValuePreview: string | null
   submitting: boolean
 }>()
@@ -102,6 +113,7 @@ defineEmits<{
   submit: []
   'add-line': []
   'remove-line': [idx: number]
+  'update:pickupAddress': [value: string]
   'update:desiredDate': [value: string]
   'update:comment': [value: string]
 }>()

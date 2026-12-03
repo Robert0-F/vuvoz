@@ -220,6 +220,7 @@ def _create_completed(inst, company, material_objs, line_specs, created_at, comm
         receiving_company=company,
         status=CollectionRequest.Status.COMPLETED,
         comment=comment,
+        pickup_address=inst.address or 'г. Москва, строительная площадка СМУ 88',
         desired_date=created_at.date() + timedelta(days=2),
         estimated_collection_date=collection_date,
         actual_collection_date=collection_date,
@@ -288,6 +289,7 @@ def _seed_history(inst, company, material_objs):
         receiving_company=company,
         status=CollectionRequest.Status.NEW,
         comment='Текущая заявка СМУ 88 на вывоз (~3.2 т)',
+        pickup_address=inst.address or 'г. Москва, строительная площадка СМУ 88',
         desired_date=timezone.localdate() + timedelta(days=5),
     )
     req.save()
