@@ -118,11 +118,37 @@ def _find_company():
         return company
     company = CompanyProfile.objects.filter(user__email=COMPANY_EMAIL).first()
     if company:
+        if company.company_name != COMPANY_NAME:
+            company.company_name = COMPANY_NAME
+            company.save(update_fields=['company_name'])
         return company
-    raise RuntimeError(
-        f'Компания «{COMPANY_NAME}» не найдена. Сначала запустите seed_demo_year.py '
-        'или создайте компанию вручную.'
+
+    # Локально / если демо-компании ещё нет — создаём ООО «Зелёный Вывоз»
+    password = _get_password()
+    user, created = User.objects.get_or_create(
+        username=COMPANY_EMAIL,
+        defaults={
+            'email': COMPANY_EMAIL,
+            'role': User.Role.COMPANY,
+            'is_active': True,
+        },
     )
+    if created or not user.check_password(password):
+        user.set_password(password)
+        user.role = User.Role.COMPANY
+        user.is_active = True
+        user.save()
+    company, _ = CompanyProfile.objects.update_or_create(
+        user=user,
+        defaults={
+            'company_name': COMPANY_NAME,
+            'address': 'г. Москва, ул. Экологическая, 10',
+            'contact_phone': '+7 495 111-22-33',
+            'contact_email': COMPANY_EMAIL,
+        },
+    )
+    print(f'  Создана компания: {COMPANY_NAME} ({COMPANY_EMAIL} / {password})')
+    return company
 
 
 def _create_institution(company):
