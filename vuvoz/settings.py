@@ -190,13 +190,22 @@ CSRF_TRUSTED_ORIGINS = [
     if o.strip()
 ]
 
-# Local LAN / Hamachi access in DEBUG: accept any Host and trust local interface origins
+# Local LAN / Hamachi / public-IP (port-forward) access in DEBUG
 if DEBUG:
     if '*' not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append('*')
     _lan_origins = _lan_dev_origins()
-    CORS_ALLOWED_ORIGINS = list(dict.fromkeys([*CORS_ALLOWED_ORIGINS, *_lan_origins]))
-    CSRF_TRUSTED_ORIGINS = list(dict.fromkeys([*CSRF_TRUSTED_ORIGINS, *_lan_origins]))
+    _public_ip = os.environ.get('PUBLIC_DEV_IP', '').strip()
+    _public_origins = []
+    if _public_ip:
+        if _public_ip not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(_public_ip)
+        _public_origins = [
+            f'http://{_public_ip}:5173',
+            f'http://{_public_ip}:8000',
+        ]
+    CORS_ALLOWED_ORIGINS = list(dict.fromkeys([*CORS_ALLOWED_ORIGINS, *_lan_origins, *_public_origins]))
+    CSRF_TRUSTED_ORIGINS = list(dict.fromkeys([*CSRF_TRUSTED_ORIGINS, *_lan_origins, *_public_origins]))
     CORS_ALLOWED_ORIGIN_REGEXES = [
         r'^http://localhost:\d+$',
         r'^http://127\.0\.0\.1:\d+$',
