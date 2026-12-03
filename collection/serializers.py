@@ -451,6 +451,17 @@ class CollectionRequestCreateSerializer(serializers.Serializer):
     desired_date = serializers.DateField(required=False, allow_null=True)
     comment = serializers.CharField(required=False, allow_blank=True)
 
+    def validate_desired_date(self, value):
+        if value is None:
+            return value
+        from django.utils import timezone
+        today = timezone.localdate()
+        if value < today:
+            raise serializers.ValidationError(
+                'Желаемая дата не может быть раньше сегодняшнего дня.'
+            )
+        return value
+
     def validate_material_lines(self, value):
         from .models import RequestWeightLimit
         total = sum(line['amount_kg'] for line in value)

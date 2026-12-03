@@ -126,14 +126,6 @@
         </section>
 
         <section class="inst-stats__card">
-          <h3 class="inst-stats__card-title">Заявки по статусу</h3>
-          <p class="inst-stats__card-sub">За выбранный период</p>
-          <div class="inst-stats__chart">
-            <canvas ref="chartStatus"></canvas>
-          </div>
-        </section>
-
-        <section class="inst-stats__card">
           <h3 class="inst-stats__card-title">Баллы</h3>
           <p class="inst-stats__card-sub">Начислено и потрачено за период</p>
           <div class="inst-stats__chart">
@@ -176,7 +168,6 @@ import { api } from '@/api/axios'
 import InstitutionStatCard from '@/components/institution/InstitutionStatCard.vue'
 import {
   CHART_COLORS,
-  STATUS_COLORS,
   createChart,
   disposeCharts,
   scheduleChartDraw,
@@ -226,7 +217,6 @@ const error = ref('')
 const activePreset = ref<PresetKey | 'custom'>('month')
 
 const chartDynamics = ref<HTMLCanvasElement | null>(null)
-const chartStatus = ref<HTMLCanvasElement | null>(null)
 const chartPoints = ref<HTMLCanvasElement | null>(null)
 const chartMaterials = ref<HTMLCanvasElement | null>(null)
 const chartEarnings = ref<HTMLCanvasElement | null>(null)
@@ -390,25 +380,6 @@ function drawCharts() {
       },
     },
   })
-
-  const st = s.requests_by_status ?? {}
-  const statusItems = [
-    { key: 'new', label: 'Новые', color: STATUS_COLORS.new },
-    { key: 'accepted', label: 'Принятые', color: STATUS_COLORS.accepted },
-    { key: 'completed', label: 'Завершённые', color: STATUS_COLORS.completed },
-    { key: 'cancelled', label: 'Отменённые', color: STATUS_COLORS.cancelled },
-  ].filter((x) => (st[x.key] ?? 0) > 0)
-
-  if (statusItems.length) {
-    pushChart(chartStatus.value, {
-      type: 'doughnut',
-      data: {
-        labels: statusItems.map((x) => x.label),
-        datasets: [{ data: statusItems.map((x) => st[x.key]), backgroundColor: statusItems.map((x) => x.color) }],
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } },
-    })
-  }
 
   const earned = parseFloat(String(s.bonus_points_period ?? 0)) || 0
   const spent = parseFloat(String(s.points_spent_period ?? 0)) || 0

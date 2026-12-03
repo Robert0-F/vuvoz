@@ -58,6 +58,7 @@
             :value="desiredDate"
             type="date"
             class="inst-request-form__input"
+            :min="minDesiredDate"
             placeholder="Желаемая дата"
             @input="$emit('update:desiredDate', ($event.target as HTMLInputElement).value)"
           />
@@ -84,6 +85,8 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+
 defineProps<{
   materialLines: { material_type: string; amount_kg: string }[]
   desiredDate: string
@@ -102,6 +105,14 @@ defineEmits<{
   'update:desiredDate': [value: string]
   'update:comment': [value: string]
 }>()
+
+const minDesiredDate = computed(() => {
+  const d = new Date()
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+})
 </script>
 
 <style scoped lang="scss">

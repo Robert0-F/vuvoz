@@ -1,22 +1,21 @@
 <template>
   <section ref="sectionRef" class="home-hero" :class="{ 'hp-visible': visible }">
-    <div class="home-hero__bg">
-      <div class="home-hero__gradient" />
-      <div class="home-hero__mesh" aria-hidden="true" />
-      <div class="home-hero__grid" aria-hidden="true" />
-      <div class="home-hero__glow home-hero__glow--one" aria-hidden="true" />
-      <div class="home-hero__glow home-hero__glow--two" aria-hidden="true" />
+    <div class="home-hero__bg" aria-hidden="true">
+      <div class="home-hero__wash" />
+      <div class="home-hero__panel" />
+      <div class="home-hero__grain" />
+      <div class="home-hero__line home-hero__line--a" />
+      <div class="home-hero__line home-hero__line--b" />
     </div>
 
     <div class="home-hero__inner hp-container">
       <div class="home-hero__content">
-        <p class="home-hero__eyebrow hp-anim-in" :class="{ 'hp-visible': visible }">Платформа учёта вторсырья</p>
+        <p class="home-hero__brand hp-anim-in" :class="{ 'hp-visible': visible }">Зелёный счёт</p>
         <h1 class="home-hero__title hp-headline hp-anim-in" :class="{ 'hp-visible': visible }">
-          Вывоз вторсырья с прозрачным
-          <span class="home-hero__title-accent">«Зелёным счётом»</span>
+          Вывоз вторсырья с прозрачным учётом веса и выплат
         </h1>
         <p class="home-hero__subtitle hp-subtitle hp-anim-in" :class="{ 'hp-visible': visible }">
-          Считайте вес и выплату в реальном времени, оформляйте заявку без регистрации и ведите учёт в личном кабинете.
+          Считайте стоимость в реальном времени, оформляйте заявку и ведите учёт в одном кабинете.
         </p>
 
         <div class="home-hero__cta hp-anim-in" :class="{ 'hp-visible': visible }">
@@ -27,41 +26,19 @@
             Подключиться
           </button>
         </div>
-
-        <div class="home-hero__trust hp-anim-in" :class="{ 'hp-visible': visible }">
-          <div class="home-hero__trust-item">Честное взвешивание</div>
-          <div class="home-hero__trust-item">Документы для отчётности</div>
-          <div class="home-hero__trust-item">Зелёные баллы</div>
-        </div>
       </div>
 
       <div class="home-hero__visual hp-anim-in" :class="{ 'hp-visible': visible }" aria-label="Зелёный счёт">
-        <div class="home-hero__logo-stage">
-          <div class="home-hero__logo-halo" aria-hidden="true" />
-          <div class="home-hero__logo-card">
-            <img
-              class="home-hero__logo-img"
-              :src="heroLogoUrl"
-              alt="Зелёный счёт"
-              width="360"
-              height="360"
-              decoding="async"
-              fetchpriority="high"
-            />
-          </div>
-        </div>
-
-        <div class="home-hero__float home-hero__float--one">
-          <v-icon icon="mdi-scale-balance" size="22" color="#0d9488" />
-          <span>₽/кг прозрачно</span>
-        </div>
-        <div class="home-hero__float home-hero__float--two">
-          <v-icon icon="mdi-truck-fast" size="22" color="#0d9488" />
-          <span>Вывоз по графику</span>
-        </div>
-        <div class="home-hero__float home-hero__float--three">
-          <v-icon icon="mdi-file-document-check" size="22" color="#0d9488" />
-          <span>Документы</span>
+        <div class="home-hero__logo-frame">
+          <img
+            class="home-hero__logo-img"
+            :src="heroLogoUrl"
+            alt="Зелёный счёт"
+            width="420"
+            height="420"
+            decoding="async"
+            fetchpriority="high"
+          />
         </div>
       </div>
     </div>
@@ -98,16 +75,24 @@ defineEmits<{
 
 <style scoped lang="scss">
 .home-hero {
-  min-height: min(92vh, 900px);
+  --hero-ink: #102820;
+  --hero-deep: #1b3d32;
+  --hero-mid: #2f5b4a;
+  --hero-leaf: #6f9b7a;
+  --hero-mist: #d7e6dc;
+  --hero-paper: #f3f7f4;
+  --hero-accent: #c4a35a;
+
+  min-height: min(72vh, 720px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   position: relative;
   overflow: hidden;
-  padding: clamp(5rem, 8vw, 6.5rem) 0 clamp(1.5rem, 3vw, 2rem);
+  padding: clamp(4.25rem, 6vw, 5.25rem) 0 clamp(1.1rem, 2.5vw, 1.6rem);
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(20px);
+  transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1), transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
 
   &.hp-visible {
     opacity: 1;
@@ -121,55 +106,61 @@ defineEmits<{
   z-index: 0;
 }
 
-.home-hero__gradient {
+.home-hero__wash {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 12% 18%, rgba(94, 234, 212, 0.42) 0%, transparent 45%),
-    radial-gradient(circle at 88% 78%, rgba(45, 212, 191, 0.32) 0%, transparent 42%),
-    linear-gradient(128deg, #064e47 0%, #0d9488 42%, #0f766e 72%, #0a5c55 100%);
+    radial-gradient(ellipse 70% 55% at 18% 30%, rgba(111, 155, 122, 0.28) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 50% at 86% 62%, rgba(196, 163, 90, 0.16) 0%, transparent 55%),
+    linear-gradient(155deg, var(--hero-ink) 0%, var(--hero-deep) 48%, #244a3c 100%);
 }
 
-.home-hero__mesh {
+.home-hero__panel {
   position: absolute;
-  inset: 0;
+  top: -8%;
+  right: -6%;
+  width: min(54vw, 640px);
+  height: 116%;
   background:
-    radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.12) 0%, transparent 35%),
-    radial-gradient(circle at 25% 75%, rgba(153, 246, 228, 0.15) 0%, transparent 40%);
-  animation: heroMeshBreathe 8s ease-in-out infinite;
+    linear-gradient(160deg, rgba(243, 247, 244, 0.1) 0%, rgba(215, 230, 220, 0.04) 42%, transparent 72%);
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+  animation: heroPanelDrift 12s ease-in-out infinite;
 }
 
-.home-hero__grid {
+.home-hero__grain {
   position: absolute;
   inset: 0;
+  opacity: 0.07;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, transparent 90%);
+    repeating-linear-gradient(
+      -18deg,
+      transparent 0,
+      transparent 11px,
+      rgba(255, 255, 255, 0.35) 11px,
+      rgba(255, 255, 255, 0.35) 12px
+    );
+  mask-image: linear-gradient(90deg, transparent 0%, #000 35%, #000 100%);
 }
 
-.home-hero__glow {
+.home-hero__line {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(12px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(215, 230, 220, 0.35), transparent);
   pointer-events: none;
 }
 
-.home-hero__glow--one {
-  width: 280px;
-  height: 280px;
-  top: 10%;
-  left: 5%;
-  background: rgba(255, 255, 255, 0.12);
+.home-hero__line--a {
+  top: 22%;
+  left: 0;
+  width: 42%;
+  animation: heroLineIn 1.1s ease 0.2s both;
 }
 
-.home-hero__glow--two {
-  width: 360px;
-  height: 360px;
-  right: 4%;
-  bottom: 8%;
-  background: rgba(167, 243, 208, 0.14);
+.home-hero__line--b {
+  bottom: 18%;
+  right: 0;
+  width: 36%;
+  animation: heroLineIn 1.1s ease 0.45s both;
 }
 
 .home-hero__inner {
@@ -177,47 +168,41 @@ defineEmits<{
   z-index: 1;
   width: 100%;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.08fr 0.92fr;
   align-items: center;
-  gap: clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(1.75rem, 4.5vw, 3.5rem);
 }
 
 .home-hero__content {
-  max-width: 580px;
+  max-width: 560px;
 }
 
-.home-hero__eyebrow {
-  margin: 0 0 1rem;
-  color: rgba(167, 243, 208, 0.95);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-weight: 700;
+.home-hero__brand {
+  margin: 0 0 0.85rem;
+  font-family: var(--hp-font-heading);
+  font-size: clamp(2.6rem, 5.4vw, 4.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  color: var(--hero-paper);
   transition-delay: 0.05s;
 }
 
 .home-hero__title {
-  font-size: clamp(2rem, 4.2vw, 3.35rem);
-  color: #fff;
-  margin: 0 0 1rem;
-  line-height: 1.12;
-  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  color: var(--hero-mist);
+  margin: 0 0 0.9rem;
+  line-height: 1.35;
+  font-weight: 600;
   transition-delay: 0.12s;
 }
 
-.home-hero__title-accent {
-  display: inline;
-  background: linear-gradient(90deg, #ecfdf5 0%, #99f6e4 50%, #5eead4 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .home-hero__subtitle {
-  font-size: clamp(1rem, 1.75vw, 1.15rem);
-  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(1rem, 1.7vw, 1.12rem);
+  color: rgba(215, 230, 220, 0.88);
   line-height: 1.65;
-  margin: 0 0 1.75rem;
+  margin: 0 0 1.85rem;
+  max-width: 34rem;
   transition-delay: 0.2s;
 }
 
@@ -225,7 +210,6 @@ defineEmits<{
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 1.35rem;
   transition-delay: 0.28s;
 }
 
@@ -233,103 +217,66 @@ defineEmits<{
   font-family: var(--hp-font-heading);
   font-weight: 600;
   font-size: 1rem;
-  padding: 0.9rem 1.65rem;
+  padding: 0.9rem 1.55rem;
   min-height: 48px;
-  border-radius: 12px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s;
-  border: 2px solid transparent;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  border: 1px solid transparent;
 
   &:hover {
     transform: translateY(-2px);
   }
 
   &--primary {
-    background: #fff;
-    color: #0d9488;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    background: var(--hero-paper);
+    color: var(--hero-deep);
     &:hover {
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      background: #fff;
     }
   }
 
   &--ghost {
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(6px);
+    background: transparent;
+    color: var(--hero-mist);
+    border-color: rgba(215, 230, 220, 0.4);
     &:hover {
-      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(215, 230, 220, 0.7);
+      background: rgba(243, 247, 244, 0.06);
     }
   }
 }
 
-.home-hero__trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  transition-delay: 0.36s;
-}
-
-.home-hero__trust-item {
-  color: #ecfdf5;
-  background: rgba(6, 78, 71, 0.45);
-  border: 1px solid rgba(167, 243, 208, 0.35);
-  border-radius: 999px;
-  padding: 0.45rem 0.85rem;
-  font-size: 0.78rem;
-  font-weight: 500;
-}
-
 .home-hero__visual {
   position: relative;
-  min-height: 400px;
-  padding: 1.5rem 0.5rem;
+  min-height: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition-delay: 0.22s;
+  transition-delay: 0.18s;
 }
 
-.home-hero__logo-stage {
+.home-hero__logo-frame {
   position: relative;
-  z-index: 1;
   width: min(300px, 68vw);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
+  padding: clamp(0.5rem, 1.5vw, 0.85rem);
+  border-radius: 28px;
+  background:
+    linear-gradient(160deg, rgba(243, 247, 244, 0.95) 0%, rgba(215, 230, 220, 0.9) 100%);
+  border: 1px solid rgba(243, 247, 244, 0.35);
+  animation: heroLogoRise 1s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both;
 }
 
-.home-hero__logo-halo {
+.home-hero__logo-frame::before {
+  content: '';
   position: absolute;
-  inset: 6%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, rgba(167, 243, 208, 0.12) 45%, transparent 72%);
-  filter: blur(2px);
-  animation: heroHaloBreathe 6s ease-in-out infinite;
-}
-
-.home-hero__logo-card {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1;
-  padding: clamp(0.75rem, 1.8vw, 1.1rem);
-  border-radius: 24px;
-  background: #fff;
-  box-shadow:
-    0 24px 56px rgba(0, 0, 0, 0.24),
-    0 8px 24px rgba(6, 78, 71, 0.16),
-    0 0 0 1px rgba(255, 255, 255, 0.65);
-  transform: rotate(-2deg);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-
-  &:hover {
-    transform: rotate(0deg) translateY(-4px);
-    box-shadow:
-      0 32px 72px rgba(0, 0, 0, 0.28),
-      0 12px 32px rgba(6, 78, 71, 0.2),
-      0 0 0 1px rgba(255, 255, 255, 0.75);
-  }
+  inset: -14px;
+  border-radius: 36px;
+  border: 1px solid rgba(196, 163, 90, 0.28);
+  pointer-events: none;
 }
 
 .home-hero__logo-img {
@@ -337,59 +284,22 @@ defineEmits<{
   height: 100%;
   object-fit: contain;
   display: block;
-  border-radius: 12px;
-}
-
-.home-hero__float {
-  position: absolute;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 0.85rem;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #134e4a;
-  backdrop-filter: blur(8px);
-  animation: heroFloat 4.5s ease-in-out infinite;
-  white-space: nowrap;
-}
-
-.home-hero__float--one {
-  top: 2%;
-  left: 0;
-  animation-delay: 0s;
-}
-
-.home-hero__float--two {
-  right: 0;
-  top: 38%;
-  animation-delay: 1.2s;
-}
-
-.home-hero__float--three {
-  bottom: 2%;
-  left: 0;
-  animation-delay: 2.4s;
+  border-radius: 18px;
 }
 
 .home-hero__disclaimer {
   position: relative;
   z-index: 1;
   width: 100%;
-  margin: 1.25rem auto 0;
-  color: rgba(255, 255, 255, 0.72);
+  margin: 1.5rem auto 0;
+  color: rgba(215, 230, 220, 0.55);
   font-size: 0.72rem;
   line-height: 1.45;
 }
 
 .home-hero .hp-anim-in {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(14px);
   transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
 
   &.hp-visible {
@@ -398,25 +308,25 @@ defineEmits<{
   }
 }
 
-@keyframes heroHaloBreathe {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.82; transform: scale(1.04); }
+@keyframes heroPanelDrift {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  50% { transform: translateX(-12px); opacity: 0.92; }
 }
 
-@keyframes heroMeshBreathe {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.75; }
+@keyframes heroLineIn {
+  from { opacity: 0; transform: scaleX(0.4); transform-origin: left center; }
+  to { opacity: 1; transform: scaleX(1); transform-origin: left center; }
 }
 
-@keyframes heroFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+@keyframes heroLogoRise {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-hero__logo-halo,
-  .home-hero__mesh,
-  .home-hero__float {
+  .home-hero__panel,
+  .home-hero__line,
+  .home-hero__logo-frame {
     animation: none !important;
   }
 }
@@ -434,8 +344,7 @@ defineEmits<{
 
   .home-hero__visual {
     order: 1;
-    min-height: 340px;
-    padding: 1.25rem 0;
+    min-height: 240px;
   }
 
   .home-hero__subtitle {
@@ -447,38 +356,31 @@ defineEmits<{
     justify-content: center;
   }
 
-  .home-hero__trust {
-    justify-content: center;
+  .home-hero__panel {
+    width: 100%;
+    right: 0;
+    clip-path: none;
+    opacity: 0.55;
   }
 
-  .home-hero__float--two {
-    right: 0;
+  .home-hero__grain {
+    mask-image: none;
+    opacity: 0.04;
   }
 }
 
 @media (max-width: 768px) {
   .home-hero {
     min-height: auto;
-    padding-top: 5rem;
+    padding-top: 4.5rem;
   }
 
-  .home-hero__logo-stage {
-    width: min(260px, 72vw);
+  .home-hero__brand {
+    font-size: clamp(2.2rem, 10vw, 3rem);
   }
 
-  .home-hero__float {
-    font-size: 0.75rem;
-    padding: 0.45rem 0.65rem;
-  }
-
-  .home-hero__float--one {
-    left: 0;
-    top: 0;
-  }
-
-  .home-hero__float--three {
-    left: 0;
-    bottom: 0;
+  .home-hero__logo-frame {
+    width: min(240px, 72vw);
   }
 
   .home-hero__cta {

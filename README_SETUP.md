@@ -120,7 +120,7 @@ node -v   # v18+ или v20+
 
 ```bash
 sudo -u postgres psql <<'SQL'
-CREATE USER vuvoz_user WITH PASSWORD 'ВАШ_ПАРОЛЬ';
+CREATE USER vuvoz_user WITH PASSWORD 'Vuvoz123!';
 CREATE DATABASE vuvoz OWNER vuvoz_user;
 GRANT ALL PRIVILEGES ON DATABASE vuvoz TO vuvoz_user;
 SQL
@@ -130,7 +130,7 @@ SQL
 
 ```bash
 cd /var/www
-sudo git clone https://github.com/YOUR_ORG/vuvoz.git
+sudo git clone https://github.com/Robert0-F/vuvoz.git
 sudo chown -R $USER:$USER vuvoz
 cd vuvoz
 
@@ -152,7 +152,7 @@ nano .env
 ```bash
 DJANGO_SECRET_KEY=...          # openssl rand -base64 50
 DJANGO_DEBUG=False
-DATABASE_URL=postgres://vuvoz_user:ВАШ_ПАРОЛЬ@localhost:5432/vuvoz
+DATABASE_URL=postgres://vuvoz_user:Vuvoz123!@localhost:5432/vuvoz
 ALLOWED_HOSTS=ваш-домен.ru,www.ваш-домен.ru,IP_СЕРВЕРА
 CORS_ALLOWED_ORIGINS=https://ваш-домен.ru
 CSRF_TRUSTED_ORIGINS=https://ваш-домен.ru
@@ -246,7 +246,7 @@ sudo systemctl reload nginx
 
 ```bash
 sudo apt install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d ваш-домен.ru -d www.ваш-домен.ru
+sudo certbot --nginx -d zeleniyschet.online.ru -d www.zeleniyschet.online.ru
 ```
 
 В `.env` включите `SECURE_SSL_REDIRECT=True`, обновите CORS/CSRF на `https://`, перезапустите:

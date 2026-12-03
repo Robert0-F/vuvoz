@@ -237,12 +237,6 @@
                       Нет данных за выбранный период
                     </p>
                   </v-col>
-                  <v-col cols="12" md="6">
-                    <div class="text-subtitle-2 mb-2">По статусам заявок</div>
-                    <div class="chart-wrap">
-                      <canvas ref="statusChartRef" height="200" />
-                    </div>
-                  </v-col>
                 </v-row>
               </v-card-text>
             </v-card>
@@ -479,10 +473,8 @@ function formatWeight(v: number | undefined) {
 let pollInterval: ReturnType<typeof setInterval> | null = null
 const monthlyChartRef = ref<HTMLCanvasElement | null>(null)
 const materialChartRef = ref<HTMLCanvasElement | null>(null)
-const statusChartRef = ref<HTMLCanvasElement | null>(null)
 let monthlyChart: Chart | null = null
 let materialChart: Chart | null = null
-let statusChart: Chart | null = null
 
 function onStatsRangeChange(_payload: { startDate: string; endDate: string }) {
   // Dashboard API returns fixed current data; charts use dashboard.monthly_weights etc.
@@ -527,21 +519,6 @@ function buildCharts() {
     }
   }
 
-  if (statusChartRef.value && d.requests_by_status) {
-    if (statusChart) statusChart.destroy()
-    const rs = d.requests_by_status
-    statusChart = new Chart(statusChartRef.value, {
-      type: 'pie',
-      data: {
-        labels: ['Новые', 'Принятые', 'Завершённые'],
-        datasets: [{
-          data: [Number(rs.new ?? 0), Number(rs.accepted ?? 0), Number(rs.completed ?? 0)],
-          backgroundColor: ['#eab308', '#0ea5e9', '#22c55e'],
-        }],
-      },
-      options: { responsive: true, maintainAspectRatio: false },
-    })
-  }
 }
 
 function openRequestDetail(r: CollectionRequest) {
@@ -801,7 +778,6 @@ onUnmounted(() => {
   if (pollInterval) clearInterval(pollInterval)
   monthlyChart?.destroy()
   materialChart?.destroy()
-  statusChart?.destroy()
 })
 </script>
 
