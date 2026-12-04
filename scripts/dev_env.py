@@ -1,12 +1,13 @@
 """Helpers for local dev scripts (test passwords from root .env)."""
 import os
 import warnings
+from pathlib import Path
 
 from dotenv import load_dotenv
 
 
 def _project_root():
-    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return Path(__file__).resolve().parent.parent
 
 
 def load_project_env():

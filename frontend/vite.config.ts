@@ -28,6 +28,8 @@ export default defineConfig(({ mode }) => ({
   },
   server: {
     port: 5173,
+    // Allow Cursor/localtunnel preview hosts while developing
+    allowedHosts: true,
     proxy: {
       '/api': {
         target: 'http://localhost:8000',
